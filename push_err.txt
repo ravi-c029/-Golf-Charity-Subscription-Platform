@@ -1,0 +1,20 @@
+Initialising login role...
+Connecting to remote database...
+Do you want to push these migrations to the remote database?
+ • 20260324194500_init.sql
+
+ [Y/n] y
+Applying migration 20260324194500_init.sql...
+ERROR: relation "charities" already exists (SQLSTATE 42P07)
+At statement: 0                                            
+-- 1. CHARITIES (create first, users FK depends on it)     
+CREATE TABLE charities (                                   
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),           
+  name TEXT NOT NULL,                                      
+  description TEXT,                                        
+  image_url TEXT,                                          
+  website TEXT,                                            
+  is_featured BOOLEAN DEFAULT false,                       
+  created_at TIMESTAMPTZ DEFAULT now()                     
+)                                                          
+Try rerunning the command with --debug to troubleshoot the error.

@@ -24,4 +24,28 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .glass-morphism {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  }
+}
+
+/* Custom Table Shadows for Horizontal Scroll */
+.table-container {
+  @apply overflow-x-auto relative;
+  background: linear-gradient(to right, #0a0a0a 30%, rgba(10, 10, 10, 0)),
+              linear-gradient(to right, rgba(10, 10, 10, 0), #0a0a0a 70%) 100% 0,
+              radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .2), rgba(0, 0, 0, 0)),
+              radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .2), rgba(0, 0, 0, 0)) 100% 0;
+  background-repeat: no-repeat;
+  background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+  background-attachment: local, local, scroll, scroll;
 }
