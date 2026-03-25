@@ -4,8 +4,8 @@ import {
   PieChart as PieChartIcon, 
   TrendingUp, 
   ArrowUp, 
-  ArrowDown,
-  Activity
+  Activity,
+  Heart
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -26,8 +26,8 @@ export default async function AdminAnalyticsPage() {
   // Process data for charts
   const drawStats = draws?.map(d => ({
     label: `${new Date(d.year, d.month - 1).toLocaleString('default', { month: 'short' })}`,
-    prize: d.prize_pool,
-    charity: d.prize_pool * 0.1 // placeholder ratio
+    prize: d.total_pool,
+    charity: d.total_pool * 0.1 // placeholder ratio
   })) || []
 
   const charityStats = charities?.map(c => ({

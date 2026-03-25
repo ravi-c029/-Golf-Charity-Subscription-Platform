@@ -8,7 +8,7 @@ import Image from 'next/image'
 interface Charity {
   id: string
   name: string
-  description: string
+  description: string | null
   image_url: string | null
   website: string | null
 }

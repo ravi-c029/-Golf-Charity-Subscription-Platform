@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils'
 interface Charity {
   id: string
   name: string
-  description: string
+  description: string | null
 }
 
 export default function SettingsForm({ 

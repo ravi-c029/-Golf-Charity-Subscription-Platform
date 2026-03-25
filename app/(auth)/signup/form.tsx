@@ -46,8 +46,9 @@ export default function SignupForm({ charities }: SignupFormProps) {
       
       // Optionally redirect user logic
       router.push('/login')
-    } catch (err: any) {
-      toast.error(err.message)
+    } catch (err) {
+      const error = err as Error
+      toast.error(error.message)
     } finally {
       setLoading(false)
     }

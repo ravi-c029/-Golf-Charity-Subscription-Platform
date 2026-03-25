@@ -10,7 +10,8 @@ import {
   Edit2, 
   ExternalLink,
   Loader2,
-  Check
+  Check,
+  Heart
 } from 'lucide-react'
 import { toast } from 'react-hot-toast'
 import { useRouter } from 'next/navigation'
@@ -19,7 +20,7 @@ import { cn } from '@/lib/utils'
 interface Charity {
   id: string
   name: string
-  description: string
+  description: string | null
   image_url: string | null
   website: string | null
   is_featured: boolean

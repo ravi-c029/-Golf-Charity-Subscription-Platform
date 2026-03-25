@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
 import { getAuthenticatedUser, handleAuthError } from '@/lib/auth'
 import { stripe } from '@/lib/stripe'
+import Stripe from 'stripe'
 
 export async function GET() {
   try {
@@ -18,16 +19,16 @@ export async function GET() {
       return NextResponse.json({ error: error?.message || 'Profile not found' }, { status: 400 })
     }
 
-    let subscriptionData = {
+    const subscriptionData = {
       status: profile.subscription_status,
       plan: profile.subscription_plan,
       current_period_end: null as number | null,
       cancel_at_period_end: false,
     }
 
-    if (profile.stripe_subscription_id) {
+    if (profile.stripe_subscription_id && stripe) {
       try {
-        const subscription = await stripe.subscriptions.retrieve(profile.stripe_subscription_id)
+        const subscription = await stripe.subscriptions.retrieve(profile.stripe_subscription_id) as any
         
         subscriptionData.current_period_end = subscription.current_period_end
         subscriptionData.cancel_at_period_end = subscription.cancel_at_period_end

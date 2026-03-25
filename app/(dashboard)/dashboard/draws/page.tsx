@@ -53,7 +53,7 @@ export default async function DrawHistoryPage() {
               {entries?.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-6 py-12 text-center text-zinc-500">
-                    No draw history found. Enter scores to participate in next month's draw!
+                    No draw history found. Enter scores to participate in next month&apos;s draw!
                   </td>
                 </tr>
               ) : (

@@ -15,7 +15,7 @@ import Image from 'next/image'
 interface Charity {
   id: string
   name: string
-  description: string
+  description: string | null
   image_url: string | null
 }
 
@@ -27,7 +27,7 @@ export default function CharityDirectory({ initialCharities }: { initialCharitie
 
   const filteredCharities = initialCharities.filter(c => 
     c.name.toLowerCase().includes(search.toLowerCase()) || 
-    c.description.toLowerCase().includes(search.toLowerCase())
+    (c.description?.toLowerCase() || '').includes(search.toLowerCase())
   )
 
   return (

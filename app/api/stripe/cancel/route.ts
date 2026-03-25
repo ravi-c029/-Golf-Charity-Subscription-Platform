@@ -20,6 +20,10 @@ export async function POST() {
     }
 
     // 2. Cancel subscription at period end in Stripe
+    if (!stripe) {
+      throw new Error('Stripe API not configured')
+    }
+
     await stripe.subscriptions.update(
       profile.stripe_subscription_id,
       { cancel_at_period_end: true }

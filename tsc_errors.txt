@@ -1,0 +1,41 @@
+﻿app/(admin)/admin/analytics/page.tsx(29,14): error TS2339: Property 'prize_pool' does not exist on type '{ id: string; month: number; year: number; drawn_numbers: number[]; status: "simulation" | "published"; jackpot_amount: number; jackpot_carried_forward: number; algorithm_type: "random" | "weighted_least" | "weighted_most"; subscriber_count: number; total_pool: number; created_at: string; }'.
+app/(admin)/admin/analytics/page.tsx(30,16): error TS2339: Property 'prize_pool' does not exist on type '{ id: string; month: number; year: number; drawn_numbers: number[]; status: "simulation" | "published"; jackpot_amount: number; jackpot_carried_forward: number; algorithm_type: "random" | "weighted_least" | "weighted_most"; subscriber_count: number; total_pool: number; created_at: string; }'.
+app/(admin)/admin/analytics/page.tsx(84,19): error TS2304: Cannot find name 'Heart'.
+app/(admin)/admin/charities/page.tsx(32,25): error TS2322: Type '{ subscriber_count: number; id: string; name: string; description: string | null; image_url: string | null; website: string | null; is_featured: boolean; created_at: string; users: { id: string; }[]; }[]' is not assignable to type 'Charity[]'.
+  Type '{ subscriber_count: number; id: string; name: string; description: string | null; image_url: string | null; website: string | null; is_featured: boolean; created_at: string; users: { ...; }[]; }' is not assignable to type 'Charity'.
+    Types of property 'description' are incompatible.
+      Type 'string | null' is not assignable to type 'string'.
+        Type 'null' is not assignable to type 'string'.
+app/(admin)/admin/page.tsx(50,42): error TS2339: Property 'prize_pool' does not exist on type 'SelectQueryError<"column 'prize_pool' does not exist on 'draws'.">'.
+app/(admin)/admin/users/page.tsx(29,25): error TS2322: Type '{ id: string; email: string; full_name: string | null; role: "subscriber" | "admin"; subscription_status: "active" | "inactive" | "lapsed" | "cancelled"; subscription_plan: "monthly" | "yearly" | null; ... 6 more ...; scores: { ...; }[]; }[]' is not assignable to type 'User[]'.
+  Type '{ id: string; email: string; full_name: string | null; role: "subscriber" | "admin"; subscription_status: "active" | "inactive" | "lapsed" | "cancelled"; subscription_plan: "monthly" | "yearly" | null; ... 6 more ...; scores: { ...; }[]; }' is not assignable to type 'User'.
+    Types of property 'full_name' are incompatible.
+      Type 'string | null' is not assignable to type 'string'.
+        Type 'null' is not assignable to type 'string'.
+app/(admin)/admin/winners/page.tsx(28,34): error TS2322: Type '{ id: string; draw_entry_id: string; user_id: string; draw_id: string; proof_url: string | null; verification_status: "pending" | "approved" | "rejected"; payout_status: "pending" | "paid"; ... 5 more ...; draw_entries: { ...; }; }[]' is not assignable to type 'Winner[]'.
+  Type '{ id: string; draw_entry_id: string; user_id: string; draw_id: string; proof_url: string | null; verification_status: "pending" | "approved" | "rejected"; payout_status: "pending" | "paid"; ... 5 more ...; draw_entries: { ...; }; }' is not assignable to type 'Winner'.
+    The types of 'users.full_name' are incompatible between these types.
+      Type 'string | null' is not assignable to type 'string'.
+        Type 'null' is not assignable to type 'string'.
+app/(dashboard)/dashboard/settings/page.tsx(28,11): error TS2322: Type '{ id: string; name: string; description: string | null; image_url: string | null; website: string | null; is_featured: boolean; created_at: string; }[]' is not assignable to type 'Charity[]'.
+  Type '{ id: string; name: string; description: string | null; image_url: string | null; website: string | null; is_featured: boolean; created_at: string; }' is not assignable to type 'Charity'.
+    Types of property 'description' are incompatible.
+      Type 'string | null' is not assignable to type 'string'.
+        Type 'null' is not assignable to type 'string'.
+app/(public)/page.tsx(44,27): error TS2322: Type '{ id: string; name: string; description: string | null; image_url: string | null; website: string | null; is_featured: boolean; created_at: string; } | null' is not assignable to type 'Charity | null'.
+  Type '{ id: string; name: string; description: string | null; image_url: string | null; website: string | null; is_featured: boolean; created_at: string; }' is not assignable to type 'Charity'.
+    Types of property 'description' are incompatible.
+      Type 'string | null' is not assignable to type 'string'.
+        Type 'null' is not assignable to type 'string'.
+app/(public)/page.tsx(52,29): error TS2322: Type '{ id: string; name: string; description: string | null; image_url: string | null; website: string | null; is_featured: boolean; created_at: string; }[]' is not assignable to type 'Charity[]'.
+  Type '{ id: string; name: string; description: string | null; image_url: string | null; website: string | null; is_featured: boolean; created_at: string; }' is not assignable to type 'Charity'.
+    Types of property 'description' are incompatible.
+      Type 'string | null' is not assignable to type 'string'.
+        Type 'null' is not assignable to type 'string'.
+app/api/stripe/cancel/route.ts(23,11): error TS18047: 'stripe' is possibly 'null'.
+app/api/user/subscription/route.ts(30,36): error TS18047: 'stripe' is possibly 'null'.
+app/api/user/subscription/route.ts(32,60): error TS2339: Property 'current_period_end' does not exist on type 'Response<Subscription>'.
+app/api/webhooks/stripe/route.ts(15,13): error TS18047: 'stripe' is possibly 'null'.
+app/api/winners/route.ts(23,57): error TS2345: Argument of type 'string' is not assignable to parameter of type 'NonNullable<"pending" | "approved" | "rejected">'.
+app/api/winners/route.ts(24,51): error TS2345: Argument of type 'string' is not assignable to parameter of type 'NonNullable<"pending" | "paid">'.
+components/admin/CharityManager.tsx(108,26): error TS2304: Cannot find name 'Heart'.

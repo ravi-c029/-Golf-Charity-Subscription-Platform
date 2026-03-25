@@ -11,6 +11,10 @@ export async function POST(req: Request) {
 
   let event: Stripe.Event
 
+  if (!stripe) {
+    return NextResponse.json({ error: 'Stripe API not configured' }, { status: 500 })
+  }
+
   try {
     event = stripe.webhooks.constructEvent(
       body,

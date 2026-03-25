@@ -20,8 +20,8 @@ export async function GET(req: Request) {
       draw_entries (user_scores, match_count, prize_tier, prize_amount)
     `)
 
-    if (status) query = query.eq('verification_status', status)
-    if (payout) query = query.eq('payout_status', payout)
+    if (status) query = query.eq('verification_status', status as 'pending' | 'approved' | 'rejected')
+    if (payout) query = query.eq('payout_status', payout as 'pending' | 'paid')
 
     const { data: winners, error } = await query.order('created_at', { ascending: false })
 

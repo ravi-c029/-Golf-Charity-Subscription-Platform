@@ -18,10 +18,10 @@ import Image from 'next/image'
 interface User {
   id: string
   email: string
-  full_name: string
-  role: 'user' | 'admin'
-  subscription_status: 'active' | 'cancelled' | 'none'
-  subscription_plan: 'monthly' | 'yearly' | 'none'
+  full_name: string | null
+  role: 'user' | 'admin' | 'subscriber'
+  subscription_status: 'active' | 'cancelled' | 'none' | 'inactive' | 'lapsed'
+  subscription_plan: 'monthly' | 'yearly' | 'none' | null
   created_at: string
   charities: { name: string } | null
   scores: { id: string }[]
@@ -32,7 +32,7 @@ export default function AdminUserTable({ initialUsers }: { initialUsers: User[] 
   const [filter, setFilter] = useState<'all' | 'active' | 'admin'>('all')
 
   const filteredUsers = initialUsers.filter(user => {
-    const matchesSearch = user.full_name.toLowerCase().includes(search.toLowerCase()) || 
+    const matchesSearch = (user.full_name?.toLowerCase() || '').includes(search.toLowerCase()) || 
                           user.email.toLowerCase().includes(search.toLowerCase())
     const matchesFilter = filter === 'all' || 
                           (filter === 'active' && user.subscription_status === 'active') ||
@@ -108,11 +108,11 @@ export default function AdminUserTable({ initialUsers }: { initialUsers: User[] 
                         "w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm",
                         user.role === 'admin' ? "bg-indigo-500/20 text-indigo-400" : "bg-emerald-500/20 text-emerald-400"
                     )}>
-                      {user.full_name.charAt(0)}
+                      {user.full_name?.[0] || '?'}
                     </div>
                     <div>
                       <p className="font-bold text-white flex items-center gap-1.5 leading-tight">
-                        {user.full_name}
+                        {user.full_name || 'Anonymous'}
                         {user.role === 'admin' && <Shield className="w-3 h-3 text-indigo-400" />}
                       </p>
                       <p className="text-xs text-zinc-500">{user.email}</p>

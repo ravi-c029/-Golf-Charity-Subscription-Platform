@@ -79,7 +79,7 @@ export default async function DashboardPage() {
     <div className="space-y-10">
       <header>
         <h1 className="text-3xl font-bold tracking-tight mb-2">Welcome back, {profile?.full_name?.split(' ')[0] || 'Golfer'}!</h1>
-        <p className="text-zinc-400">Here's what's happening with your subscription and draws.</p>
+        <p className="text-zinc-400">Here&apos;s what&apos;s happening with your subscription and draws.</p>
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

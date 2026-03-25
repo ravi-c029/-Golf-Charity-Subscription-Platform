@@ -16,7 +16,7 @@ export default async function AdminOverviewPage() {
   // Fetch real-time aggregate stats
   const [
     { count: subscriberCount },
-    { data: winners },
+    _winnersResult,
     { data: charities },
     { count: pendingWinners }
   ] = await Promise.all([
@@ -29,7 +29,7 @@ export default async function AdminOverviewPage() {
   // Simple calculation for prize pool (last month's published)
   const { data: latestDraw } = await supabase
     .from('draws')
-    .select('prize_pool')
+    .select('total_pool')
     .eq('status', 'published')
     .order('year', { ascending: false })
     .order('month', { ascending: false })
@@ -47,7 +47,7 @@ export default async function AdminOverviewPage() {
     },
     {
       title: 'Total Prize Pool',
-      value: latestDraw ? `£${latestDraw.prize_pool.toFixed(2)}` : '£0.00',
+      value: latestDraw ? `£${latestDraw.total_pool.toFixed(2)}` : '£0.00',
       label: 'Current month simulation',
       icon: Coins,
       color: 'emerald',

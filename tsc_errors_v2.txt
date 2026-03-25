@@ -1,0 +1,3 @@
+﻿app/api/user/subscription/route.ts(30,36): error TS18047: 'stripe' is possibly 'null'.
+app/api/user/subscription/route.ts(32,60): error TS2339: Property 'current_period_end' does not exist on type 'Response<Subscription>'.
+app/api/webhooks/stripe/route.ts(15,13): error TS18047: 'stripe' is possibly 'null'.

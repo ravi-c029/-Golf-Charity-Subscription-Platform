@@ -25,7 +25,7 @@ interface Winner {
   payout_status: 'pending' | 'paid'
   admin_notes: string | null
   created_at: string
-  users: { full_name: string, email: string }
+  users: { full_name: string | null, email: string }
   draws: { month: number, year: number }
   draw_entries: { prize_amount: number, prize_tier: string, user_scores: number[] }
 }
@@ -145,7 +145,7 @@ export default function WinnerVerificationQueue({ initialWinners }: { initialWin
                   <tr key={winner.id} className="group hover:bg-white/[0.01] transition-colors">
                     <td className="px-6 py-4">
                       <div>
-                        <p className="font-bold text-white leading-tight">{winner.users.full_name}</p>
+                        <p className="font-bold text-white leading-tight">{winner.users.full_name || 'Anonymous'}</p>
                         <p className="text-[10px] text-zinc-500 font-medium">{winner.users.email}</p>
                       </div>
                     </td>
